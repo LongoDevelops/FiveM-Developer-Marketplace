@@ -1,102 +1,243 @@
-import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Code,
+  Gamepad2,
+  Shield,
+  Star,
+  Users,
+  Zap,
+} from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+      {/* Navigation */}
+      <nav className="flex items-center justify-between p-6 lg:px-8">
+        <div className="flex items-center space-x-2">
+          <Gamepad2 className="h-8 w-8 text-purple-400" />
+          <span className="text-xl font-bold text-white">GameDevHub</span>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+        <div className="flex items-center space-x-4">
+          <Link
+            href="/auth/signin"
+            className="text-gray-300 hover:text-white transition-colors"
+          >
+            Sign In
+          </Link>
+          <Link
+            href="/auth/signup"
+            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors"
+          >
+            Get Started
+          </Link>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+        <div className="text-center">
+          <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            Connect Gaming{" "}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+              Developers
+            </span>{" "}
+            with Clients
+          </h1>
+          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+            The ultimate marketplace for FiveM, Minecraft, and gaming
+            development. Find skilled developers or showcase your talent in the
+            gaming community.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/auth/signup?role=client"
+              className="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center"
+            >
+              Hire a Developer
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+            <Link
+              href="/auth/signup?role=developer"
+              className="border border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white px-8 py-4 rounded-lg text-lg font-semibold transition-colors flex items-center justify-center"
+            >
+              Become a Developer
+              <Code className="ml-2 h-5 w-5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Features Section */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Why Choose GameDevHub?
+          </h2>
+          <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+            Built specifically for the gaming development community with
+            features that matter.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Shield className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Secure Escrow
+            </h3>
+            <p className="text-gray-300">
+              Your payments are protected with our secure escrow system. Funds
+              are only released when work is completed.
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Users className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Verified Developers
+            </h3>
+            <p className="text-gray-300">
+              All developers go through verification. See ratings, reviews, and
+              portfolios before hiring.
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Zap className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Real-time Chat
+            </h3>
+            <p className="text-gray-300">
+              Communicate instantly with developers. Share files, discuss
+              requirements, and track progress.
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Star className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Rating System
+            </h3>
+            <p className="text-gray-300">
+              Build your reputation with our comprehensive rating and review
+              system.
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Gamepad2 className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Gaming Focused
+            </h3>
+            <p className="text-gray-300">
+              Specialized for FiveM, Minecraft, Unity, and other gaming
+              development platforms.
+            </p>
+          </div>
+
+          <div className="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-6">
+            <Code className="h-12 w-12 text-purple-400 mb-4" />
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Portfolio Showcase
+            </h3>
+            <p className="text-gray-300">
+              Showcase your best work with our portfolio system. Let clients see
+              your skills.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* How It Works Section */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            How It Works
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="text-center">
+            <div className="bg-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <span className="text-2xl font-bold text-white">1</span>
+            </div>
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Post or Browse
+            </h3>
+            <p className="text-gray-300">
+              Clients post their gaming development needs. Developers browse and
+              find perfect matches.
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="bg-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <span className="text-2xl font-bold text-white">2</span>
+            </div>
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Connect & Collaborate
+            </h3>
+            <p className="text-gray-300">
+              Developers apply with proposals. Clients review and select the
+              best fit for their project.
+            </p>
+          </div>
+
+          <div className="text-center">
+            <div className="bg-purple-600 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <span className="text-2xl font-bold text-white">3</span>
+            </div>
+            <h3 className="text-xl font-semibold text-white mb-2">
+              Deliver & Get Paid
+            </h3>
+            <p className="text-gray-300">
+              Work together using our secure platform. Get paid safely through
+              our escrow system.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* CTA Section */}
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+        <div className="bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+            Ready to Get Started?
+          </h2>
+          <p className="text-xl text-purple-100 mb-8">
+            Join thousands of developers and clients in the gaming community.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Link
+              href="/auth/signup"
+              className="bg-white text-purple-600 hover:bg-gray-100 px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
+            >
+              Create Account
+            </Link>
+            <Link
+              href="/jobs"
+              className="border border-white text-white hover:bg-white hover:text-purple-600 px-8 py-4 rounded-lg text-lg font-semibold transition-colors"
+            >
+              Browse Jobs
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-800 py-12">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center space-x-2">
+              <Gamepad2 className="h-6 w-6 text-purple-400" />
+              <span className="text-lg font-bold text-white">GameDevHub</span>
+            </div>
+            <p className="text-gray-400">
+              © 2024 GameDevHub. Built for the gaming development community.
+            </p>
+          </div>
+        </div>
       </footer>
     </div>
   );
